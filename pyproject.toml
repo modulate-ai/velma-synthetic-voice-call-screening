@@ -1,0 +1,42 @@
+[project]
+name = "synthetic-voice-call-router"
+version = "0.2.1"
+description = "Screen live phone calls for AI-generated and cloned voices with Modulate Velma streaming synthetic voice detection, for use with Twilio Media Streams: allow, send to a person, or hang up"
+readme = "README.md"
+keywords = ["synthetic-voice-detection", "voice-cloning", "ai-voice-detection", "call-screening", "voice-fraud", "fraud-prevention", "contact-center", "twilio", "twilio-media-streams", "modulate", "velma"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Telephony",
+  "License :: OSI Approved :: MIT License",
+]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "websockets>=13",
+  "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/modulate-ai/velma-synthetic-voice-call-screening"
+Documentation = "https://docs.modulate.ai/get-started/synthetic-voice-detection"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+call-router = "call_router.__main__:main"
+call-router-replay = "call_router.replay:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/call_router"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

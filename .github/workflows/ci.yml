@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install (the dev group, with pytest, is included by uv sync)
+        run: uv sync
+      - name: Tests (no network, no Velma key, no Twilio account)
+        run: uv run pytest -q
