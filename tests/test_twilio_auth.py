@@ -33,5 +33,5 @@ def test_stream_token_is_bound_to_call_and_expires():
 
 
 def test_malformed_stream_tokens_are_rejected():
-    for token in ("", "abc", "123.", ".abc", "x.y", None):
+    for token in ("", "abc", "123.", ".abc", "x.y", None, "².abc", "١٢٣.abc"):
         assert not valid_stream_token("secret", "CA1", token or "", now=0)
