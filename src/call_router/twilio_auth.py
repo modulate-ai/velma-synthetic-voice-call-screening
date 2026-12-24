@@ -43,8 +43,11 @@ def make_stream_token(secret: str, call_sid: str, ttl_s: int, now: float | None 
 
 
 def valid_stream_token(secret: str, call_sid: str, token: str, now: float | None = None) -> bool:
-    expires_text, _, mac = (token or "").partition(".")
-    if not (expires_text.isascii() and expires_text.isdigit()) or not mac:
+    token = token or ""
+    expires_text, _, mac = token.partition(".")
+    # ASCII-only: int() accepts other Unicode digits and hmac.compare_digest raises on non-ASCII str.
+    # The length cap keeps int() under Python's 4300-digit conversion limit.
+    if not token.isascii() or not expires_text.isdigit() or len(expires_text) > 20 or not mac:
         return False
     expires = int(expires_text)
     if (time.time() if now is None else now) > expires:
